@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crisis AI Engine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <h1>🚨 Crisis AI Engine</h1>
+  <p class="subtitle">Real-time emergency prioritization demo</p>
+
+  <!-- Emergency Input -->
+  <div class="card">
+    <label>Emergency Message</label>
+    <textarea id="message" placeholder="help... cant breathe... water inside"></textarea>
+
+    <!-- 🎙 Voice Input -->
+    <div class="voice-box">
+      <button onclick="startVoice()">🎙 Speak</button>
+      <span id="voiceStatus">Tap to speak</span>
+    </div>
+    <div id="cameraBox" class="card hidden">
+  <h3>📷 Capture Situation (Critical Cases Only)</h3>
+  <video id="video" autoplay></video>
+  <button onclick="startCamera()">Open Camera</button>
+</div>
+
+
+    <div class="row">
+      <input type="number" id="age" placeholder="Age">
+      <select id="risk">
+        <option value="low">Low Risk</option>
+        <option value="medium">Medium Risk</option>
+        <option value="high">High Risk</option>
+      </select>
+    </div>
+    <button onclick="getLocation()" class="loc-btn">📍 Get Current Location</button>
+<p id="locationText">Location not captured</p>
+
+
+    <button class="analyze" onclick="analyze()">Analyze Emergency</button>
+  </div>
+
+  <!-- 📊 Result -->
+  <div id="result" class="card hidden">
+    <h3>AI Analysis</h3>
+
+    <!-- Priority Bar -->
+    <div class="bar">
+      <div id="barFill"></div>
+    </div>
+    <p id="scoreText"></p>
+
+    <p id="severity"></p>
+    <p id="signals"></p>
+    <p id="resource"></p>
+    <p id="status"></p>
+  </div>
+
+  <!-- 🗺️ Map Mock -->
+  <div class="card">
+    <h3>🗺️ Crisis Area (Mock Map)</h3>
+    <div class="map">
+      <div class="marker critical">●</div>
+      <div class="marker high">●</div>
+      <div class="marker medium">●</div>
+    </div>
+    <p class="map-note">Red = Critical | Orange = High | Green = Medium</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
